@@ -95,6 +95,8 @@ export const AppSidebarFooter = () => {
                     }
                   }}
                 />
+
+                {/* I think of adding a Dark Theme toggle here */}
               </div>
             </SidebarMenuItem>
           </SidebarMenu>

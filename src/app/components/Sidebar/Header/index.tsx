@@ -66,11 +66,12 @@ export const AppSidebarHeader = () => {
                 <SidebarMenu>
                 <SidebarMenuItem>
                     <DropdownMenu>
-                    <DropdownMenuTrigger>
+                    <DropdownMenuTrigger className="!w-full">
                         <SidebarMenuButton
                         size="lg"
                         className="!p-0 !h-8 data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
                         >
+                        <div className="flex gap-2 flex-1">
                         <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
                             <DollarSign className="size-4" />
                         </div>
@@ -78,7 +79,8 @@ export const AppSidebarHeader = () => {
                             <span className="truncate font-medium">{currentPlanner?.name}</span>
                             <span className="truncate text-xs">Planer</span>
                         </div>
-                        <ChevronsUpDown className="ml-auto" />
+                        </div>
+                        <ChevronsUpDown className="!ml-auto" />
                         </SidebarMenuButton>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent
