@@ -19,9 +19,7 @@ createRoot(document.getElementById('root')!).render(
     <Provider store={store}>
       <BrowserRouter>
         <ClerkProvider publishableKey={PUBLISHABLE_KEY} appearance={{ baseTheme: shadcn }}>
-          <Routes>
-            <Route path="/" element={<App />} />
-          </Routes>
+          <App />
         </ClerkProvider>
       </BrowserRouter>
     </Provider>

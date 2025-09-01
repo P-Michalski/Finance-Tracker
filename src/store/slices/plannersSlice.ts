@@ -1,18 +1,18 @@
-import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 export interface Planner {
-  id: string
-  name: string
-  owner_id: string
-  created_at: string
+  id: string;
+  name: string;
+  owner_id: string;
+  created_at: string;
 }
 
 interface PlannersState {
-  planners: Planner[]
-  loading: boolean
-  creating: boolean
-  error: string | null
-  initialized: boolean
+  planners: Planner[];
+  loading: boolean;
+  creating: boolean;
+  error: string | null;
+  initialized: boolean;
 }
 
 const initialState: PlannersState = {
@@ -20,53 +20,53 @@ const initialState: PlannersState = {
   loading: false,
   creating: false,
   error: null,
-  initialized: false
-}
+  initialized: false,
+};
 
 const plannersSlice = createSlice({
-  name: 'planners',
+  name: "planners",
   initialState,
   reducers: {
     // Fetch planners actions
     fetchPlannersRequest: (state) => {
-      state.loading = true
-      state.error = null
+      state.loading = true;
+      state.error = null;
     },
     fetchPlannersSuccess: (state, action: PayloadAction<Planner[]>) => {
-      state.planners = action.payload
-      state.loading = false
-      state.initialized = true
-      state.error = null
+      state.planners = action.payload;
+      state.loading = false;
+      state.initialized = true;
+      state.error = null;
     },
     fetchPlannersFailure: (state, action: PayloadAction<string>) => {
-      state.loading = false
-      state.error = action.payload
+      state.loading = false;
+      state.error = action.payload;
     },
-    
+
     // Create planner actions
     createPlannerRequest: (state, _action: PayloadAction<{ name: string }>) => {
-      state.creating = true
-      state.error = null
+      state.creating = true;
+      state.error = null;
     },
     createPlannerSuccess: (state, action: PayloadAction<Planner>) => {
-      state.planners.push(action.payload) // Add to end
-      state.creating = false
-      state.error = null
+      state.planners.push(action.payload); // Add to end
+      state.creating = false;
+      state.error = null;
     },
     createPlannerFailure: (state, action: PayloadAction<string>) => {
-      state.creating = false
-      state.error = action.payload
+      state.creating = false;
+      state.error = action.payload;
     },
-    
+
     // Utility actions
     clearError: (state) => {
-      state.error = null
+      state.error = null;
     },
     resetPlanners: () => {
-      return initialState
-    }
-  }
-})
+      return initialState;
+    },
+  },
+});
 
 export const {
   fetchPlannersRequest,
@@ -76,7 +76,7 @@ export const {
   createPlannerSuccess,
   createPlannerFailure,
   clearError,
-  resetPlanners
-} = plannersSlice.actions
+  resetPlanners,
+} = plannersSlice.actions;
 
-export default plannersSlice.reducer
+export default plannersSlice.reducer;
