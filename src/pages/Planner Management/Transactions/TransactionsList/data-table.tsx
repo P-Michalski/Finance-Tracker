@@ -19,6 +19,7 @@ import {
     TableRow,
 } from "@/components/ui/table";
 
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input"
 
@@ -38,6 +39,8 @@ import {
     SelectTrigger,
     SelectValue
 } from "@/components/ui/select";
+
+import { AddTransactions } from "../AddTransactions";
 
 interface DataTableProps<TData, TValue> {
     columns: ColumnDef<TData, TValue>[]
@@ -80,7 +83,7 @@ export function DataTable<TData, TValue>({
                     }
                     className="max-w-sm"
                 />
-
+                <AddTransactions />
             </div>
             <div className="overflow-hidden rounded-md border">
                 <Table>
