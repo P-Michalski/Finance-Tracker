@@ -43,8 +43,8 @@ function* createSupabaseClientSaga(action: PayloadAction<{ session: any }>) {
 function* tokenRefreshWatcher(session: any) {
   try {
     while (true) {
-      // Czekaj 10 minut (JWT zwykle wygasa po 1min)
-      yield delay(60 * 1000); // 10 minut
+      // Czekaj 1 minutę (JWT zwykle wygasa po 1min)
+      yield delay(60 * 1000); // 1 minuta
 
       console.log("Odświeżam token...");
 
