@@ -41,6 +41,7 @@ import {
 } from "@/components/ui/select";
 
 import { AddTransactions } from "../AddTransactions";
+import { DeleteSelectedButton } from "../DeleteSelectedButton";
 
 interface DataTableProps<TData, TValue> {
     columns: ColumnDef<TData, TValue>[]
@@ -58,6 +59,7 @@ export function DataTable<TData, TValue>({
     const table = useReactTable({
         data,
         columns,
+        getRowId: (row: any) => row.id,
         getCoreRowModel: getCoreRowModel(),
         getPaginationRowModel: getPaginationRowModel(),
         onSortingChange: setSorting,
@@ -84,6 +86,10 @@ export function DataTable<TData, TValue>({
                     className="max-w-sm"
                 />
                 <AddTransactions />
+                <DeleteSelectedButton
+                    selected={table.getFilteredSelectedRowModel().rows.map(row => row.original)}
+                    onDeleteComplete={() => setRowSelection({})}
+                />
             </div>
             <div className="overflow-hidden rounded-md border">
                 <Table>

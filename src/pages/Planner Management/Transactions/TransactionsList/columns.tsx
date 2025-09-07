@@ -17,6 +17,19 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 import { useDispatch } from "react-redux";
+import { useState } from "react";
+
+import { Badge } from "@/components/ui/badge";
+import {
+    AlertDialog,
+    AlertDialogContent,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle
+} from "@/components/ui/alert-dialog";
 
 type TransactionWithCategory = Transaction & {
     category?: Category
@@ -196,11 +209,9 @@ export const createColumns = (availableCategories: Category[]): ColumnDef<Transa
                 const category = row.getValue("category") as Category
                 return category ? (
                     <div className="flex items-center gap-2">
-                        <div
-                            className="w-3 h-3 rounded-full"
-                            style={{ backgroundColor: category.color }}
-                        />
-                        {category.name}
+                        <Badge variant="outline" className="py-1" style={{ backgroundColor: category.color }}>
+                            {category.name}
+                        </Badge>
                     </div>
                 ) : (
                     <span className="text-gray-500">Unknown Category</span>
@@ -236,9 +247,20 @@ export const createColumns = (availableCategories: Category[]): ColumnDef<Transa
             ),
             cell: ({ row }) => {
                 const transaction = row.original
+                const category = row.getValue("category") as Category
+                const [dropdownOpen, setDropdownOpen] = useState(false)
+                const [alertOpen, setAlertOpen] = useState(false)
+
+                const handleDeleteClick = () => {
+                    setDropdownOpen(false)
+
+                    setTimeout(() => {
+                        setAlertOpen(true)
+                    }, 100)
+                }
 
                 return (
-                    <DropdownMenu>
+                    <DropdownMenu open={dropdownOpen} onOpenChange={setDropdownOpen}>
                         <DropdownMenuTrigger>
                             <Button variant="ghost" className="h-8 w-8 p-0">
                                 <span className="sr-only">Open menu</span>
@@ -255,11 +277,33 @@ export const createColumns = (availableCategories: Category[]): ColumnDef<Transa
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
-                                onClick={() => dispatch(deleteTransactionRequest({ transactionId: transaction.id }))}
+                                className="text-red-600 hover:text-red-700"
+                                onClick={handleDeleteClick}
                             >
                                 Delete transaction
                             </DropdownMenuItem>
                         </DropdownMenuContent>
+                        <AlertDialog open={alertOpen} onOpenChange={setAlertOpen}>
+                            <AlertDialogContent>
+                                <AlertDialogHeader>
+                                    <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                                    <AlertDialogDescription>
+                                        Are you sure you want to delete transaction
+                                        <Badge variant="outline" className="py-0 ml-1" style={{ backgroundColor: category.color }}>{transaction.description}</Badge> ?
+                                        This action cannot be undone. This will permanently delete your
+                                        transaction and its data from our servers.
+                                    </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                    <AlertDialogAction
+                                        onClick={() => dispatch(deleteTransactionRequest({ transactionId: transaction.id }))}
+                                    >
+                                        Continue
+                                    </AlertDialogAction>
+                                </AlertDialogFooter>
+                            </AlertDialogContent>
+                        </AlertDialog>
                     </DropdownMenu>
                 )
             },
