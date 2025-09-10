@@ -88,6 +88,14 @@ export const createColumns = (availableCategories: Category[]): ColumnDef<Transa
         {
             accessorKey: "description",
             header: "Description",
+            cell: ({ row }) => {
+                const description = row.getValue("description") as string
+                return (
+                    <div className="max-w-[200px] break-words whitespace-normal leading-tight">
+                        {description}
+                    </div>
+                )
+            },
         },
         {
             accessorKey: "type",
