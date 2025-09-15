@@ -35,7 +35,7 @@ import {
     selectChartDataForDateRange
 } from '@/store/selectors/transactionsSelectors';
 
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 
 // export const description = "An interactive area chart"
@@ -51,16 +51,26 @@ const chartConfig = {
     },
 } satisfies ChartConfig
 
-export const OverviewAreaChart = () => {
-    const [timeRange, setTimeRange] = useState("30d")
+interface OverviewAreaChartProps {
+    timeRange: string;
+    setTimeRange: (value: string) => void;
+    customDateRange: {
+        startDate: Date | null;
+        endDate: Date | null;
+    };
+    setCustomDateRange: (value: { startDate: Date | null; endDate: Date | null }) => void;
+    dateMode: 'relative' | 'absolute';
+    setDateMode: (value: 'relative' | 'absolute') => void;
+}
 
-    const [customDateRange, setCustomDateRange] = useState<{
-        startDate: Date | null,
-        endDate: Date | null
-    }>({ startDate: null, endDate: null })
-
-    const [dateMode, setDateMode] = useState<'relative' | 'absolute'>('relative')
-
+export const OverviewAreaChart = ({
+    timeRange,
+    setTimeRange,
+    customDateRange,
+    setCustomDateRange,
+    dateMode,
+    setDateMode
+}: OverviewAreaChartProps) => {
     const chartData = useSelector(
         useMemo(() => {
             if (dateMode === 'relative') {

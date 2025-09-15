@@ -1,5 +1,6 @@
 import type { RootState } from "../index";
 import { createSelector } from "reselect";
+import { selectCategoriesData } from "./categoriesSelectors";
 
 export const selectTransactions = (state: RootState) => state.transactions;
 export const selectTransactionsData = (state: RootState) =>
@@ -129,3 +130,137 @@ export const selectChartDataForPeriod = (days: number = 30) =>
 // ✅ Nowy selector dla konkretnych zakresów dat
 export const selectChartDataForDateRange = (startDate: Date, endDate: Date) =>
   selectChartDataForRange({ type: "absolute", startDate, endDate });
+
+export const selectPieChartDataForRange = (params: DateRangeParams) =>
+  createSelector(
+    [selectTransactionsData, selectCategoriesData], // ✅ Oba slice'y
+    (transactions, categories) => {
+      let startDate: Date;
+      let endDate: Date;
+
+      // Określ zakres dat na podstawie parametrów
+      if (params.type === "relative") {
+        const today = new Date();
+        endDate = today;
+        startDate = new Date(
+          today.getTime() - params.days * 24 * 60 * 60 * 1000
+        );
+      } else {
+        startDate = params.startDate;
+        endDate = params.endDate;
+      }
+
+      // ✅ Stwórz mapę kategorii dla szybkiego dostępu
+      const categoriesMap = categories.reduce((acc, category) => {
+        acc[category.id] = category;
+        return acc;
+      }, {} as Record<string, any>);
+
+      // Filtruj transakcje w zakresie dat i tylko wydatki (expenses)
+      const filteredExpenses = transactions.filter((transaction) => {
+        const transactionDate = new Date(transaction.created_at);
+        return (
+          transactionDate >= startDate &&
+          transactionDate <= endDate &&
+          transaction.type === "expense" // Tylko wydatki
+        );
+      });
+
+      // Grupuj po kategoriach i sumuj kwoty
+      const groupedByCategory = filteredExpenses.reduce(
+        (acc, transaction) => {
+          // ✅ Pobierz kategorię z mapy na podstawie category_id
+          const category = categoriesMap[transaction.category_id];
+          const categoryName = category?.name || "Uncategorized";
+          const categoryId = transaction.category_id || "uncategorized";
+          const categoryColor = category?.color || "#666666"; // Domyślny kolor
+
+          if (!acc[categoryId]) {
+            acc[categoryId] = {
+              category: categoryName,
+              amount: 0,
+              categoryId: categoryId,
+              color: categoryColor, // ✅ Dodaj rzeczywisty kolor kategorii
+            };
+          }
+
+          acc[categoryId].amount += Number(transaction.amount);
+
+          return acc;
+        },
+        {} as Record<
+          string,
+          {
+            category: string;
+            amount: number;
+            categoryId: string;
+            color: string;
+          }
+        >
+      );
+
+      // Konwertuj do array, sortuj po kwocie (malejąco)
+      return Object.values(groupedByCategory)
+        .sort((a, b) => b.amount - a.amount)
+        .map((item, index) => ({
+          category: item.category,
+          amount: item.amount,
+          // ✅ Użyj rzeczywistego koloru kategorii lub fallback
+          fill:
+            item.color !== "#666666"
+              ? item.color
+              : `var(--color-category-${index + 1})`,
+        }));
+    }
+  );
+
+// ✅ Backward compatibility - selector dla względnych okresów
+export const selectPieChartDataForPeriod = (days: number = 30) =>
+  selectPieChartDataForRange({ type: "relative", days });
+
+// ✅ Selector dla konkretnych zakresów dat
+export const selectPieChartDataForDateRange = (
+  startDate: Date,
+  endDate: Date
+) => selectPieChartDataForRange({ type: "absolute", startDate, endDate });
+
+export const selectTotalExpensesForRange = (params: DateRangeParams) =>
+  createSelector([selectTransactionsData], (transactions) => {
+    let startDate: Date;
+    let endDate: Date;
+
+    // Określ zakres dat na podstawie parametrów
+    if (params.type === "relative") {
+      const today = new Date();
+      endDate = today;
+      startDate = new Date(today.getTime() - params.days * 24 * 60 * 60 * 1000);
+    } else {
+      startDate = params.startDate;
+      endDate = params.endDate;
+    }
+
+    // Filtruj transakcje w zakresie dat i tylko wydatki (expenses)
+    const filteredExpenses = transactions.filter((transaction) => {
+      const transactionDate = new Date(transaction.created_at);
+      return (
+        transactionDate >= startDate &&
+        transactionDate <= endDate &&
+        transaction.type === "expense"
+      );
+    });
+
+    // Sumuj wszystkie wydatki
+    return filteredExpenses.reduce((total, transaction) => {
+      return total + Number(transaction.amount);
+    }, 0);
+  });
+
+// ✅ Backward compatibility - selector dla względnych okresów
+export const selectTotalExpensesForPeriod = (days: number = 30) =>
+  selectTotalExpensesForRange({ type: "relative", days });
+
+// ✅ Selector dla konkretnych zakresów dat
+export const selectTotalExpensesForDateRange = (
+  startDate: Date,
+  endDate: Date
+) => selectTotalExpensesForRange({ type: "absolute", startDate, endDate });

@@ -307,7 +307,7 @@ export const createColumns = (availableCategories: Category[]): ColumnDef<Transa
                                     <AlertDialogAction
                                         onClick={() => dispatch(deleteTransactionRequest({ transactionId: transaction.id }))}
                                     >
-                                        Continue
+                                        Delete
                                     </AlertDialogAction>
                                 </AlertDialogFooter>
                             </AlertDialogContent>

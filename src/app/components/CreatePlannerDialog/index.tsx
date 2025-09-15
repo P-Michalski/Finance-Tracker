@@ -21,23 +21,29 @@ interface CreatePlannerDialogProps {
 }
 
 export const CreatePlannerDialog = ({ open, onOpenChange }: CreatePlannerDialogProps) => {
-    const [plannerName, setPlannerName] = useState("")
+  const [plannerName, setPlannerName] = useState("")
+  const [budget, setBudget] = useState("")
   const dispatch = useDispatch()
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    
+
     if (!plannerName.trim()) {
       return
     }
-    
-    dispatch(createPlannerRequest({ name: plannerName.trim() }))
+
+    dispatch(createPlannerRequest({
+      name: plannerName.trim(),
+      budget: budget ? parseFloat(budget) : null
+    }))
     setPlannerName("")
+    setBudget("")
     onOpenChange(false)
   }
 
   const handleCancel = () => {
     setPlannerName("")
+    setBudget("")
     onOpenChange(false)
   }
 
@@ -46,22 +52,30 @@ export const CreatePlannerDialog = ({ open, onOpenChange }: CreatePlannerDialogP
       handleSubmit(e as any)
     }
   }
-  
+
+  const handleBudgetChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value
+    // Pozwól tylko na liczby i jedną kropkę
+    if (value === '' || /^\d*\.?\d*$/.test(value)) {
+      setBudget(value)
+    }
+  }
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-[425px]">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
             <DialogTitle>Create new planner</DialogTitle>
             <DialogDescription>
-                Enter the name for your new planner below. You can always change it later.
+              Enter the name for your new planner below. You can always change it later.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid gap-3">
               <Label htmlFor="planner-name">Planner Name</Label>
-              <Input 
-                id="planner-name" 
+              <Input
+                id="planner-name"
                 name="planner-name"
                 value={plannerName}
                 placeholder="ex: My Planner"
@@ -69,21 +83,37 @@ export const CreatePlannerDialog = ({ open, onOpenChange }: CreatePlannerDialogP
                 onKeyDown={handleKeyDown}
                 autoFocus />
             </div>
+            <div className="grid gap-3">
+              <Label htmlFor="budget">
+                Monthly Budget
+                <span className="text-sm text-muted-foreground font-normal"> (optional)</span>
+              </Label>
+              <Input
+                id="budget"
+                name="budget"
+                value={budget}
+                placeholder="0.00"
+                onChange={handleBudgetChange}
+                onKeyDown={handleKeyDown}
+                type="text"
+              />
+            </div>
+
           </div>
           <DialogFooter>
             <DialogClose>
-                <Button 
-                    variant="outline"
-                    onClick={handleCancel}
-                    type="button"
-                >
-                    Cancel
-                </Button>
+              <Button
+                variant="outline"
+                onClick={handleCancel}
+                type="button"
+              >
+                Cancel
+              </Button>
             </DialogClose>
             <Button type="submit" disabled={!plannerName.trim()}>Create</Button>
           </DialogFooter>
-          </form>
-        </DialogContent>
+        </form>
+      </DialogContent>
     </Dialog>
   )
 }

@@ -44,7 +44,13 @@ const plannersSlice = createSlice({
     },
 
     // Create planner actions
-    createPlannerRequest: (state, _action: PayloadAction<{ name: string }>) => {
+    createPlannerRequest: (
+      state,
+      _action: PayloadAction<{
+        name: string;
+        budget?: number | null;
+      }>
+    ) => {
       state.creating = true;
       state.error = null;
     },

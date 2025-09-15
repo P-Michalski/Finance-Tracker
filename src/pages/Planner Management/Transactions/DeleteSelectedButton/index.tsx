@@ -52,7 +52,7 @@ export const DeleteSelectedButton = ({ selected, onDeleteComplete }: DeleteSelec
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                     <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction onClick={() => handleDeleteSelected()}>Continue</AlertDialogAction>
+                    <AlertDialogAction onClick={() => handleDeleteSelected()}>Delete</AlertDialogAction>
                 </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>
