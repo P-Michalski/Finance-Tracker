@@ -45,6 +45,15 @@ export const Overview = () => {
                 setDateMode={setDateMode}
             />
             <DataTable />
+            <p> List of things to be implemented:</p>
+            <ul>
+                <li> Fix UI to be fully responsive</li>
+                <li>Add absolute dates to selection (callendar icon)</li>
+                <li>Implement ability to set budgets per category</li>
+                <li>Fix budget to show correct values for current month, including transactions and charts
+                    - default preview should be current month, after selection it should change appropriately</li>
+                <li>Transaction list should be a preview of X latest transactions, headers should be more distinctive</li>
+            </ul>
         </div>
     )
 }

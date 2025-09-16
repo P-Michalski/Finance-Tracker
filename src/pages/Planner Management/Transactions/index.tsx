@@ -57,6 +57,17 @@ export const Transactions = () => {
                 )}
 
             </div >
+            {/* To be removed later */}
+            <p> List of things to be implemented:</p>
+            <ul>
+                <li>Repair UI (remember to include currency set in planner in amount)</li>
+                <li>Implement type of monthly/weekly recurring transactions</li>
+                <li>Add optional date selection to creating transactions </li>
+                <li>Implement editing transactions.</li>
+                <li>Add shadcn.ui sonner notifications.</li>
+                <li>Implement proper data validation</li>
+                <li>...</li>
+            </ul>
         </>
     ) : (
         <p className="text-gray-500 text-center py-4">Select a planner to manage transactions.</p>
