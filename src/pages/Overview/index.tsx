@@ -3,6 +3,7 @@ import { OverviewAreaChart } from "./AreaChart"
 import { OverviewPieChart } from "./PieChart"
 import { SpendingsCard } from "./SpendingsCard";
 import { BudgetCard } from "./BudgetCard";
+import { DataTable } from "./DataTable";
 
 export const Overview = () => {
     const [timeRange, setTimeRange] = useState("30d");
@@ -43,6 +44,7 @@ export const Overview = () => {
                 dateMode={dateMode}
                 setDateMode={setDateMode}
             />
+            <DataTable />
         </div>
     )
 }
