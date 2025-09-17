@@ -20,6 +20,7 @@ import {
     SelectValue
 } from "@/components/ui/select";
 
+import { toast } from "sonner";
 
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -119,6 +120,15 @@ export const AddTransactions = () => {
                         </DialogClose>
                         <Button type="submit"
                             disabled={!transactionAmount || !transactionDescription.trim() || !selectedCategoryId}
+                            onClick={() =>
+                                toast("Transaction has been created", {
+                                    description: "Sunday, December 03, 2023 at 9:00 AM",
+                                    action: {
+                                        label: "Ok",
+                                        onClick: () => console.log("Ok"),
+                                    },
+                                })
+                            }
                         >
                             Add Transaction
                         </Button>

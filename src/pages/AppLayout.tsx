@@ -7,6 +7,7 @@ import { useEffect, useRef } from 'react'
 import { useUser, useSession } from '@clerk/react-router'
 import { selectUser } from '@/store/selectors/authSelectors'
 import { initializeSupabaseClient, setSession, setUser } from '@/store/slices/authSlice'
+import { Toaster } from '@/components/ui/sonner'
 
 
 interface AppLayoutProps {
@@ -63,6 +64,7 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
     return planners.length > 0 ? (
         <Sidebar>
             {children}
+            <Toaster />
         </Sidebar>
     ) : (
         <CreateFirstPlannerCard />
