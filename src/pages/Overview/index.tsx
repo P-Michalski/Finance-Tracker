@@ -48,6 +48,7 @@ export const Overview = () => {
             <p> List of things to be implemented:</p>
             <ul>
                 <li> Fix UI to be fully responsive</li>
+                <li>IMPLEMENT CURRENCIES</li>
                 <li>Add absolute dates to selection (callendar icon)</li>
                 <li>Implement ability to set budgets per category</li>
                 <li>Fix budget to show correct values for current month, including transactions and charts

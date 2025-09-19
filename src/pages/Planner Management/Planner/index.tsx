@@ -6,6 +6,9 @@ export const Planner = () => {
             <p> List of things to be implemented:</p>
             <ul>
                 <li>Manage current planner</li>
+                <li>Edit Budget</li>
+                <li>Export data</li>
+                <li>Set currency for planner</li>
             </ul>
         </div>
     )

@@ -8,6 +8,7 @@ import { useUser, useSession } from '@clerk/react-router'
 import { selectUser } from '@/store/selectors/authSelectors'
 import { initializeSupabaseClient, setSession, setUser } from '@/store/slices/authSlice'
 import { Toaster } from '@/components/ui/sonner'
+import ClickSpark from '@/components/ClickSpark'
 
 
 interface AppLayoutProps {
@@ -62,11 +63,16 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
 
     // Dane są załadowane - pokaż odpowiedni interfejs
     return planners.length > 0 ? (
-        <Sidebar>
-            {children}
-            <Toaster />
-        </Sidebar>
+        <ClickSpark>
+            <Sidebar>
+                {children}
+                <Toaster />
+            </Sidebar>
+        </ClickSpark>
     ) : (
-        <CreateFirstPlannerCard />
+        <ClickSpark>
+            <CreateFirstPlannerCard />
+        </ClickSpark>
+
     );
 }
