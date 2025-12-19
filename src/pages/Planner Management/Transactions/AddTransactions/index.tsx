@@ -62,7 +62,7 @@ export const AddTransactions = () => {
     return (
         <Dialog>
             <DialogTrigger asChild>
-                <Button variant="outline">Add Transaction...</Button>
+                <Button>Add Transaction...</Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[425px]">
                 <form onSubmit={handleCreateTransaction}>

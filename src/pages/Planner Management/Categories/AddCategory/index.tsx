@@ -53,7 +53,7 @@ export const AddCategory = () => {
     return (
         <Dialog>
             <DialogTrigger asChild>
-                <Button variant="outline">Add Category...</Button>
+                <Button>Add Category...</Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[425px]">
                 <form onSubmit={handleCreateCategory}>
