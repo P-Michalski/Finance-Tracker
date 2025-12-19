@@ -1,5 +1,7 @@
 # Finance Tracker
 
+_**(WORK - IN - PROGRESS)**_
+
 ## Setup
 
 1. Clone the repository
